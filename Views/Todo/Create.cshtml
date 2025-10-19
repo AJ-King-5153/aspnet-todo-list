@@ -1,0 +1,36 @@
+@* Create.cshtml *@
+@model TodoList.Models.TodoItem
+
+@{
+    ViewData["Title"] = "Create New Task";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <h2>Create New Task</h2>
+            
+            @* Form that posts to the Create action *@
+            <form asp-action="Create" method="post">
+                @* Anti forgery validation for security purposes*@
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                
+                <div class="form-group mb-3">
+                    <label asp-for="Title" class="form-label">Task Description</label>
+                    <input asp-for="Title" class="form-control" placeholder="Enter your task..." required />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+                
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">Create Task</button>
+                    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@* Client side validation scripts *@
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
